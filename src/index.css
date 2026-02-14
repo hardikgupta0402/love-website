@@ -1,0 +1,244 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  background-image: url("/images/wall.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+
+
+
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.app-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* GLASS CARD */
+.card {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.45);
+  padding: 50px;
+  border-radius: 28px;
+  width: 360px;
+  text-align: center;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.08),
+    0 0 30px rgba(180, 120, 120, 0.15);
+  animation: float 5s ease-in-out infinite;
+  transition: all 0.4s ease;
+}
+
+
+/* GLOW EFFECT */
+.card:hover {
+  box-shadow:
+    0 15px 40px rgba(255, 77, 109, 0.5),
+    0 0 30px rgba(255, 77, 109, 0.4);
+}
+
+/* INPUT */
+.input {
+  width: 100%;
+  padding: 14px;
+  margin: 25px 0;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+}
+
+/* BUTTON */
+button {
+  background: #b86d6d;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+
+button:hover {
+  transform: scale(1.05);
+  background: #9e5a5a;
+}
+
+
+/* FLOAT CARD */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+/* HEARTS */
+.hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  color: #b86d6d;   /* muted dusty rose */
+  font-size: 28px;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* FADE */
+.fade {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .card {
+    width: 90%;
+    padding: 35px;
+  }
+}
+/* Blur when surprise active */
+.surprise-blur {
+  filter: blur(6px);
+}
+
+/* Overlay */
+.surprise-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  animation: fadeIn 1.5s ease forwards;
+  z-index: 10;
+}
+
+/* Handwritten text */
+.letter {
+  font-family: 'Great Vibes', cursive;
+  font-size: 50px;
+  color: #4a3f3f;
+  text-align: center;
+}
+
+.letter span {
+  display: block;
+  font-size: 22px;
+  margin-top: 20px;
+  opacity: 0.8;
+}
+.blur-background .content-wrapper {
+  filter: blur(6px);
+  transition: filter 0.6s ease;
+}
+
+/* Overlay */
+.surprise-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.1);
+  z-index: 999;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.letter {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  color: #3a2f2f;
+  text-align: center;
+  animation: fadeIn 2s ease forwards;
+}
+
+.letter span {
+  display: block;
+  font-size: 20px;
+  margin-top: 20px;
+  opacity: 0.8;
+}
+.red-heart {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 40px;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+.date {
+  display: block;
+  font-size: 20px;
+  margin-top: 20px;
+  opacity: 0.8;
+}
+
+/* Soft heartbeat animation */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.1); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
